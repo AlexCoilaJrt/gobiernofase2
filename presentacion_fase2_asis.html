@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,8 +16,8 @@
             --bg-dark: #0f172a;
             --text-light: #f8fafc;
             --text-muted: #94a3b8;
-            --card-bg: rgba(30, 41, 59, 0.8);
-            --glass: rgba(255, 255, 255, 0.05);
+            --card-bg: rgba(15, 23, 42, 0.9);
+            --glass: rgba(255, 255, 255, 0.1);
             --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
@@ -41,7 +42,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            background: linear-gradient(135deg, #050b14 0%, #0f172a 100%);
             z-index: -2;
         }
 
@@ -56,22 +57,21 @@
 
         .slide {
             position: absolute;
-            width: 90%;
-            max-width: 1200px;
-            height: 80vh;
+            width: 96%;
+            max-width: 1800px;
+            height: 88vh;
             background: var(--card-bg);
-            backdrop-filter: blur(15px);
+            backdrop-filter: blur(20px);
             border: 1px solid var(--glass);
-            border-radius: 32px;
-            padding: 3.5rem;
+            border-radius: 24px;
+            padding: 2.5rem 3rem;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             opacity: 0;
             visibility: hidden;
-            transform: scale(0.9) translateY(30px);
+            transform: scale(0.95) translateY(20px);
             transition: var(--transition);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7);
         }
 
         .slide.active {
@@ -81,139 +81,204 @@
         }
 
         .slide-header {
-            margin-bottom: 2.5rem;
+            margin-bottom: 1.5rem;
             border-left: 6px solid var(--accent);
-            padding-left: 2rem;
+            padding-left: 1.5rem;
+            flex-shrink: 0;
         }
 
         .slide-header h1 {
-            font-size: 3.8rem;
+            font-size: 2.8rem;
             font-weight: 700;
             background: linear-gradient(to right, #fff, #94a3b8);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 0.5rem;
         }
 
         .slide-header h2 {
-            font-size: 1.6rem;
+            font-size: 1.2rem;
             color: var(--accent);
             text-transform: uppercase;
-            letter-spacing: 3px;
-            font-weight: 400;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
         }
 
         .content-grid {
             display: grid;
-            grid-template-columns: 1.2fr 1fr;
+            grid-template-columns: 1.1fr 1.3fr;
             gap: 3rem;
+            height: calc(100% - 100px);
+            /* Leave room for header */
+            overflow: hidden;
+        }
+
+        .text-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            overflow-y: auto;
+            padding-right: 1.5rem;
             height: 100%;
         }
 
-        .content-main {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
+        /* Custom Scrollbar */
+        .text-panel::-webkit-scrollbar {
+            width: 6px;
         }
 
-        .hallazgos-list {
-            list-style: none;
+        .text-panel::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
         }
 
-        .hallazgos-list li {
-            position: relative;
-            padding-left: 2.5rem;
-            margin-bottom: 1.5rem;
-            font-size: 1.2rem;
+        .text-panel::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+
+        .intro-text {
+            font-size: 1.15rem;
             line-height: 1.6;
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem;
+            border-radius: 12px;
+            border-left: 3px solid var(--secondary);
+        }
+
+        .section-title {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title::before {
+            content: '♦';
+            font-size: 1rem;
+        }
+
+        .hallazgo {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass);
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            transition: all 0.3s ease;
+        }
+
+        .hallazgo:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(237, 137, 54, 0.5);
+            transform: translateX(5px);
+        }
+
+        .hallazgo strong {
+            color: #fff;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .evidencia-list {
+            list-style: none;
+            margin-left: 0.5rem;
+        }
+
+        .evidencia-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+            line-height: 1.5;
             color: #e2e8f0;
         }
 
-        .hallazgos-list li::before {
-            content: '→';
+        .evidencia-list li::before {
+            content: '✓';
             position: absolute;
             left: 0;
-            color: var(--accent);
+            color: var(--secondary);
             font-weight: 700;
-            font-size: 1.4rem;
         }
 
-        .impact-card {
-            background: rgba(255, 255, 255, 0.04);
-            border-radius: 24px;
-            padding: 2rem;
-            border: 1px solid var(--glass);
+        .impact-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .impact-table th {
+            background: rgba(237, 137, 54, 0.15);
+            color: var(--accent);
+            text-align: left;
+            padding: 0.8rem 1rem;
+            font-weight: 600;
+        }
+
+        .impact-table td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--glass);
+            color: #cbd5e1;
+        }
+
+        .impact-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .valoracion-box {
+            background: linear-gradient(135deg, rgba(192, 86, 33, 0.2), rgba(237, 137, 54, 0.1));
+            border: 1px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .valoracion-box strong {
+            color: #fff;
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .content-full-img {
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .impact-card h3 {
-            color: var(--accent);
-            font-size: 1.3rem;
-            margin-bottom: 1.2rem;
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-        }
-
-        .maturity-badge {
-            display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 0.6rem 2rem;
-            background: linear-gradient(135deg, var(--secondary), var(--accent));
-            border-radius: 99px;
-            font-weight: 700;
-            font-size: 1.3rem;
-            margin-top: 1.5rem;
-            box-shadow: 0 10px 20px -5px rgba(192, 86, 33, 0.4);
+            height: 100%;
+            background: #fff;
+            /* White background to make infographics pop */
+            border-radius: 16px;
+            padding: 1rem;
         }
 
-        table {
+        .infographic {
             width: 100%;
-            border-collapse: separate;
-            border-spacing: 0 8px;
-            margin-top: 1rem;
+            height: 100%;
+            object-fit: contain;
         }
 
-        th {
-            background: rgba(255, 255, 255, 0.05);
-            text-align: left;
-            padding: 1.2rem;
-            color: var(--accent);
-            text-transform: uppercase;
-            font-size: 0.9rem;
-            letter-spacing: 1.5px;
-            border-radius: 8px;
-        }
-
-        td {
-            padding: 1.2rem;
-            background: rgba(255, 255, 255, 0.02);
-            border-top: 1px solid var(--glass);
-            border-bottom: 1px solid var(--glass);
-            vertical-align: top;
-            font-size: 1.05rem;
-        }
-
-        td:first-child { border-left: 1px solid var(--glass); border-radius: 12px 0 0 12px; }
-        td:last-child { border-right: 1px solid var(--glass); border-radius: 0 12px 12px 0; }
-
-        .lvl-pill {
-            background: var(--secondary);
-            padding: 4px 12px;
-            border-radius: 6px;
-            font-weight: 800;
-            color: white;
-        }
-
+        /* Controls */
         .controls {
             position: fixed;
-            bottom: 3rem;
-            right: 4rem;
+            bottom: 2rem;
+            right: 3rem;
             display: flex;
-            gap: 1.5rem;
+            gap: 1rem;
             z-index: 100;
         }
 
@@ -221,20 +286,20 @@
             background: var(--accent);
             border: none;
             color: white;
-            width: 60px;
-            height: 60px;
+            width: 55px;
+            height: 55px;
             border-radius: 50%;
             cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 1.8rem;
+            font-size: 1.5rem;
             transition: var(--transition);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
         }
 
         .nav-btn:hover {
-            transform: translateY(-5px) scale(1.05);
+            transform: scale(1.1);
             background: var(--secondary);
         }
 
@@ -244,89 +309,139 @@
             left: 0;
             height: 6px;
             background: linear-gradient(to right, var(--secondary), var(--accent));
-            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: width 0.3s ease;
             z-index: 100;
-        }
-
-        .conclusion-box {
-            background: linear-gradient(135deg, rgba(192, 86, 33, 0.1), rgba(26, 54, 93, 0.2));
-            padding: 3rem;
-            border-radius: 28px;
-            border: 1px solid rgba(237, 137, 54, 0.3);
-            font-size: 1.5rem;
-            line-height: 1.8;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .conclusion-box::before {
-            content: '"';
-            position: absolute;
-            top: -20px;
-            left: 20px;
-            font-size: 10rem;
-            color: rgba(237, 137, 54, 0.1);
-            font-family: serif;
-        }
-
-        .conclusion-highlight {
-            color: var(--accent);
-            font-weight: 700;
-            text-decoration: underline decoration-thickness(2px);
         }
 
         .slide-counter {
             position: fixed;
-            bottom: 3rem;
-            left: 4rem;
+            bottom: 2rem;
+            left: 3rem;
             font-size: 1.2rem;
             color: var(--text-muted);
-            font-weight: 300;
+            font-weight: 600;
+        }
+
+        .intro-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: 100%;
         }
     </style>
 </head>
+
 <body>
     <div class="background"></div>
-    
+
     <div class="presentation-container">
         <!-- Slide 0: Title -->
         <div class="slide active" id="slide-0">
-            <div class="slide-header">
-                <h2>Universidad Peruana Unión</h2>
-                <h1>DIAGNÓSTICO AS-IS</h1>
-                <p style="font-size: 1.8rem; color: var(--text-muted); margin-top: 10px;">Fase 2: ¿Dónde estamos ahora?</p>
-            </div>
-            <div style="margin-top: 3rem;">
-                <p style="font-size: 1.4rem; max-width: 850px; line-height: 1.8; color: #cbd5e1;">
-                    Evaluación exhaustiva de la gestión tecnológica en la <strong>Sede Juliaca</strong>, 
-                    analizando la brecha entre la realidad operativa actual y la visión estratégica 2028 bajo el marco 
-                    <strong>COBIT 2019</strong>.
+            <div class="intro-content">
+                <h2 style="color: var(--accent); letter-spacing: 4px; margin-bottom: 1rem; text-transform: uppercase;">
+                    Universidad Peruana Unión (UPeU)</h2>
+                <h1
+                    style="font-size: 5.5rem; font-weight: 700; margin-bottom: 1rem; background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    DIAGNÓSTICO AS-IS</h1>
+                <p style="font-size: 2.2rem; color: var(--text-muted); margin-bottom: 3rem;">Fase 2: ¿Dónde estamos
+                    ahora?</p>
+                <p style="font-size: 1.4rem; max-width: 900px; line-height: 1.8; margin-bottom: 3rem;">
+                    Análisis detallado de la situación actual del área de tecnología en la <strong>Sede
+                        Juliaca</strong>, identificando hallazgos críticos, evidencias e impactos de cara al plan de
+                    gobierno COBIT 2019.
                 </p>
-                <div class="maturity-badge">Plan de Gobierno TI 2025-2028</div>
+                <div
+                    style="background: var(--secondary); color: white; padding: 1rem 3rem; border-radius: 99px; font-weight: bold; font-size: 1.2rem; letter-spacing: 1px;">
+                    PLAN DE GOBIERNO TI 2025-2028</div>
             </div>
         </div>
 
         <!-- Slide 1: Dimensión 1 -->
         <div class="slide" id="slide-1">
             <div class="slide-header">
-                <h2>Dimensión 01</h2>
+                <h2>Dimensión 2.1</h2>
                 <h1>Procesos de TI</h1>
             </div>
             <div class="content-grid">
-                <div class="content-main">
-                    <ul class="hallazgos-list">
-                        <li><strong>Soporte Reactivo:</strong> Se atienden incidencias solo bajo reporte, sin clasificación formal.</li>
-                        <li><strong>Mesa de Ayuda Inexistente:</strong> Falta de plataforma ITSM unificada entre las sedes.</li>
-                        <li><strong>Carga Administrativa:</strong> Registro de asistencia docente manual y lento (Pág. 17 PETI).</li>
-                        <li><strong>Silos de Datos:</strong> Los módulos de Juliaca operan aislados de la central Lima.</li>
+                <div class="text-panel">
+                    <p class="intro-text">Se analizó cómo funciona actualmente el área de tecnología de la Universidad
+                        Peruana Unión, con énfasis en la atención de incidencias, mantenimiento, soporte técnico e
+                        integración de los sistemas académicos y administrativos, con foco en la Sede Juliaca como
+                        unidad representativa del modelo regional.</p>
+
+                    <h3 class="section-title">Situación Encontrada (Hallazgos)</h3>
+                    <div class="hallazgo"><strong>01 — Soporte tecnológico reactivo y descentralizado</strong> La DTI en
+                        la Sede Juliaca atiende incidentes principalmente cuando los docentes o administrativos reportan
+                        fallas críticas (como caídas de red Wi-Fi), sin un procedimiento formal de clasificación,
+                        priorización ni escalamiento corporativo.</div>
+                    <div class="hallazgo"><strong>02 — Ausencia de Mesa de Ayuda (ITSM) unificada</strong> No existe una
+                        plataforma de tickets compartida entre las tres sedes. Las solicitudes de soporte se gestionan
+                        por correos electrónicos independientes o comunicación directa con el técnico de turno,
+                        generando dependencia del conocimiento individual y ausencia de trazabilidad.</div>
+                    <div class="hallazgo"><strong>03 — Procesos de asistencia y control manuales</strong> El registro de
+                        asistencia docente y el control de flujos de personas no están automatizados, dependiendo de
+                        procesos analógicos que generan una alta carga administrativa en el personal académico y
+                        administrativo (PETI 2024–2028, Pág. 17).</div>
+                    <div class="hallazgo"><strong>04 — Integración limitada en el ecosistema SIGA</strong> Si bien el
+                        sistema académico central (SIGA) es potente, los módulos de control de acceso, asistencia y
+                        gestión de laboratorios en Juliaca operan de manera aislada y no reportan información en tiempo
+                        real a la central de Lima.</div>
+                    <div class="hallazgo"><strong>05 — Baja interoperabilidad entre sistemas</strong> El sistema de
+                        control de ingresos físicos al campus no está integrado con el módulo de recursos humanos del
+                        SIGA, lo que duplica esfuerzos administrativos e impide la consolidación de datos para la toma
+                        de decisiones.</div>
+
+                    <h3 class="section-title">Evidencia y Sustento</h3>
+                    <ul class="evidencia-list">
+                        <li>Inexistencia de un catálogo formal de servicios de TI específico para la sede regional de
+                            Juliaca.</li>
+                        <li>Ausencia de indicadores de desempeño (KPIs) o tiempos de respuesta (SLAs) documentados para
+                            el área de soporte.</li>
+                        <li>Documentación de procesos incompleta: no se cuenta con manuales de mantenimiento preventivo
+                            para la infraestructura de red de alta densidad.</li>
+                        <li>Baja interoperabilidad verificada: el sistema de control de ingresos no está integrado con
+                            el módulo de RRHH del SIGA.</li>
                     </ul>
-                </div>
-                <div class="impact-card">
-                    <div>
-                        <h3>⚠️ Impacto Crítico</h3>
-                        <p style="font-size: 1.15rem; line-height: 1.7;">Cuellos de botella en el ingreso al campus. El personal docente pierde entre 10 y 15 minutos por sesión en tareas manuales.</p>
+
+                    <h3 class="section-title">Análisis de Impacto</h3>
+                    <table class="impact-table">
+                        <tr>
+                            <th>Consecuencia</th>
+                            <th>Descripción</th>
+                        </tr>
+                        <tr>
+                            <td>Cuellos de botella operativos</td>
+                            <td>Demoras en el ingreso al campus y aulas, afectando el inicio puntual de sesiones
+                                académicas.</td>
+                        </tr>
+                        <tr>
+                            <td>Riesgo de continuidad</td>
+                            <td>Fallas recurrentes en la red Wi-Fi interrumpen la continuidad del servicio educativo
+                                proyectada por el PETI.</td>
+                        </tr>
+                        <tr>
+                            <td>Carga administrativa ineficiente</td>
+                            <td>Los docentes dedican tiempo de sesión a tareas de registro manual en lugar de la
+                                enseñanza e investigación.</td>
+                        </tr>
+                        <tr>
+                            <td>Riesgo de cumplimiento y seguridad</td>
+                            <td>La falta de estandarización y control aumenta la exposición a incidentes de seguridad y
+                                riesgos legales.</td>
+                        </tr>
+                    </table>
+
+                    <div class="valoracion-box">
+                        <strong>Valoración del Nivel Actual — Procesos de TI</strong>
+                        Nivel 1 — Inicial / Reactivo: Los procesos se ejecutan de manera empírica, dependientes de
+                        personas específicas y sin documentación bajo el marco COBIT. La sede Juliaca requiere
+                        evolucionar hacia procesos estandarizados, medibles y proactivos.
                     </div>
-                    <div class="maturity-badge">Nivel de Madurez: 1</div>
+                </div>
+                <div class="content-full-img">
+                    <img src="../ChatGPT Image 12 may 2026, 11_18_25 p.m.png" alt="Procesos TI" class="infographic">
                 </div>
             </div>
         </div>
@@ -334,24 +449,73 @@
         <!-- Slide 2: Dimensión 2 -->
         <div class="slide" id="slide-2">
             <div class="slide-header">
-                <h2>Dimensión 02</h2>
-                <h1>Estructura y Gobierno</h1>
+                <h2>Dimensión 2.2</h2>
+                <h1>Estructura Organizativa y Gobierno</h1>
             </div>
             <div class="content-grid">
-                <div class="content-main">
-                    <ul class="hallazgos-list">
-                        <li><strong>Centralización Extrema:</strong> Decisiones de impacto estratégico dependen totalmente de Lima.</li>
-                        <li><strong>Falta de Órgano Local:</strong> No existe un Comité de TI en Juliaca con poder de decisión.</li>
-                        <li><strong>Gestión Reactiva:</strong> Inversiones basadas en urgencias del momento, no en un portafolio.</li>
-                        <li><strong>Participación Limitada:</strong> La alta dirección local percibe a TI solo como apoyo logístico.</li>
-                    </ul>
-                </div>
-                <div class="impact-card">
-                    <div>
-                        <h3>⚠️ Impacto Crítico</h3>
-                        <p style="font-size: 1.15rem; line-height: 1.7;">Retraso en proyectos de innovación como Visión Artificial por falta de priorización en la cartera central.</p>
+                <div class="text-panel">
+                    <p class="intro-text">Se evaluó si existe una estructura formal de gobierno y toma de decisiones
+                        tecnológicas que integre las necesidades de la Sede Juliaca con la estrategia nacional de la
+                        UPeU.</p>
+
+                    <h3 class="section-title">Situación Encontrada (Hallazgos)</h3>
+                    <div class="hallazgo"><strong>01 — Inexistencia de un Comité de Gobierno local</strong> Las
+                        decisiones tecnológicas de impacto estratégico para la Sede Juliaca dependen de la Dirección
+                        Corporativa en Lima, generando una "Desalineación Corporativa" y lentitud en la respuesta a
+                        problemas regionales urgentes.</div>
+                    <div class="hallazgo"><strong>02 — Gestión por requerimientos urgentes (sin portafolio)</strong> No
+                        existe un portafolio de proyectos específico para Juliaca. Las inversiones se atienden según la
+                        urgencia del momento y no bajo un plan de inversión regional programado y priorizado.</div>
+                    <div class="hallazgo"><strong>03 — Roles operativos sin contraparte estratégica</strong> El personal
+                        de TI en Juliaca está enfocado casi exclusivamente en soporte técnico y mantenimiento (nivel
+                        operativo). No existen roles definidos para la gestión de riesgos o seguridad de la información.
                     </div>
-                    <div class="maturity-badge">Nivel de Madurez: 1</div>
+                    <div class="hallazgo"><strong>04 — Participación limitada de la alta dirección</strong> El Rectorado
+                        y Vicerrectorados en Juliaca suelen percibir a la oficina de TI como un área de apoyo logístico
+                        operativo y no como un socio estratégico para la innovación académica.</div>
+
+                    <h3 class="section-title">Evidencia y Sustento</h3>
+                    <ul class="evidencia-list">
+                        <li>Ausencia de acto administrativo formal (resolución o directiva) que formalice un Comité de
+                            TI regional.</li>
+                        <li>El ROF institucional (PETI, Pág. 21) no establece responsabilidades claras sobre GRC para
+                            sedes descentralizadas.</li>
+                        <li>Ausencia de Actas de Gobernanza: no existen registros de reuniones periódicas.</li>
+                        <li>Dependencia centralizada en los procesos de adquisición tecnológica en Lima.</li>
+                    </ul>
+
+                    <h3 class="section-title">Análisis de Impacto</h3>
+                    <table class="impact-table">
+                        <tr>
+                            <th>Consecuencia</th>
+                            <th>Descripción</th>
+                        </tr>
+                        <tr>
+                            <td>Retraso en proyectos de innovación</td>
+                            <td>Proyectos críticos como "Visión Artificial" se dilatan por falta de priorización
+                                central.</td>
+                        </tr>
+                        <tr>
+                            <td>Inversiones ineficientes</td>
+                            <td>Se adquiere tecnología que a veces no se adapta a la realidad física de Juliaca.</td>
+                        </tr>
+                        <tr>
+                            <td>Pérdida de agilidad operativa</td>
+                            <td>Persistencia de cuellos de botella porque la toma de decisiones no está empoderada en la
+                                sede.</td>
+                        </tr>
+                    </table>
+
+                    <div class="valoracion-box">
+                        <strong>Valoración del Nivel Actual — Estructura y Gobierno</strong>
+                        Nivel 1 — Inicial / Gestión operativa centralizada: La UPeU cuenta con soporte técnico
+                        eficiente, pero carece de un sistema de Gobierno de TI que permita evaluar, dirigir y monitorear
+                        recursos de forma autónoma en la sede (Dominio EDM COBIT).
+                    </div>
+                </div>
+                <div class="content-full-img">
+                    <img src="../ChatGPT Image 12 may 2026, 11_25_50 p.m.png" alt="Estructura y Gobierno"
+                        class="infographic">
                 </div>
             </div>
         </div>
@@ -359,24 +523,71 @@
         <!-- Slide 3: Dimensión 3 -->
         <div class="slide" id="slide-3">
             <div class="slide-header">
-                <h2>Dimensión 03</h2>
+                <h2>Dimensión 2.3</h2>
                 <h1>Tecnología e Infraestructura</h1>
             </div>
             <div class="content-grid">
-                <div class="content-main">
-                    <ul class="hallazgos-list">
-                        <li><strong>Red Saturada:</strong> Wi-Fi con interrupciones constantes en horas pico académicas.</li>
-                        <li><strong>Brecha de Innovación:</strong> Sin tecnología de biometría o IA para automatización.</li>
-                        <li><strong>Mantenimiento Crítico:</strong> Intervenciones técnicas solo tras el fallo del servicio.</li>
-                        <li><strong>Sistemas Obsoletos:</strong> Los accesos físicos al campus son manuales y generan colas.</li>
-                    </ul>
-                </div>
-                <div class="impact-card">
-                    <div>
-                        <h3>⚠️ Impacto Crítico</h3>
-                        <p style="font-size: 1.15rem; line-height: 1.7;">Interrupción de clases virtuales e híbridas. Frustración en la experiencia de aprendizaje del alumnado.</p>
+                <div class="text-panel">
+                    <p class="intro-text">Se evaluó el estado de los recursos tecnológicos, la conectividad y los
+                        sistemas de control disponibles en la Sede Juliaca para soportar la visión de Campus
+                        Inteligente.</p>
+
+                    <h3 class="section-title">Situación Encontrada (Hallazgos)</h3>
+                    <div class="hallazgo"><strong>01 — Infraestructura de red saturada</strong> La red Wi-Fi en el
+                        campus Juliaca presenta interrupciones recurrentes y lentitud en periodos de alta demanda
+                        estudiantil (horas pico académicas), no garantizando la "excelencia tecnológica" proyectada.
                     </div>
-                    <div class="maturity-badge">Nivel de Madurez: 1</div>
+                    <div class="hallazgo"><strong>02 — Carencia de sistemas de reconocimiento avanzado</strong> No se
+                        cuenta con tecnología de Visión Artificial ni biometría facial integrada. Esto obliga a mantener
+                        procesos de registro manuales y analógicos.</div>
+                    <div class="hallazgo"><strong>03 — Mantenimiento reactivo de hardware</strong> No existe un sistema
+                        de monitoreo proactivo de la infraestructura local. Las intervenciones técnicas se realizan
+                        mayoritariamente cuando el servicio ya ha fallado.</div>
+                    <div class="hallazgo"><strong>04 — Sistemas de control desactualizados</strong> Los sistemas de
+                        ingreso físico al campus son obsoletos, generando demoras críticas y una brecha en la seguridad
+                        en la gestión de flujos de personas.</div>
+
+                    <h3 class="section-title">Evidencia y Sustento</h3>
+                    <ul class="evidencia-list">
+                        <li>PETI 2024–2028 (Pág. 2 y 17): Reconoce la saturación de servicios y falta de automatización.
+                        </li>
+                        <li>Entrevista DTI Juliaca: Soporte de red bajo demanda y sin plan de renovación de Access
+                            Points (Wi-Fi 6).</li>
+                        <li>Observación directa: Existencia de cuellos de botella físicos en accesos al campus por
+                            validación manual.</li>
+                    </ul>
+
+                    <h3 class="section-title">Análisis de Impacto</h3>
+                    <table class="impact-table">
+                        <tr>
+                            <th>Consecuencia</th>
+                            <th>Descripción</th>
+                        </tr>
+                        <tr>
+                            <td>Interrupción de clases</td>
+                            <td>Las caídas de red impiden el uso fluido de herramientas digitales en el aula.</td>
+                        </tr>
+                        <tr>
+                            <td>Ineficiencia en RR.HH.</td>
+                            <td>Control manual de asistencia incrementa carga y riesgo de errores.</td>
+                        </tr>
+                        <tr>
+                            <td>Vulnerabilidad de campus</td>
+                            <td>Falta de automatización limita la capacidad de respuesta ante ingresos no autorizados.
+                            </td>
+                        </tr>
+                    </table>
+
+                    <div class="valoracion-box">
+                        <strong>Valoración del Nivel Actual — Tecnología e Infraestructura</strong>
+                        Nivel 1 — Reactiva con brechas de automatización: Dispone de infraestructura básica, pero con
+                        limitaciones críticas de capacidad y automatización que restringen las metas de innovación del
+                        plan "I Will Go 2.0!".
+                    </div>
+                </div>
+                <div class="content-full-img">
+                    <img src="../ChatGPT Image 12 may 2026, 11_31_34 p.m.png" alt="Tecnología e Infraestructura"
+                        class="infographic">
                 </div>
             </div>
         </div>
@@ -384,73 +595,182 @@
         <!-- Slide 4: Dimensión 4 -->
         <div class="slide" id="slide-4">
             <div class="slide-header">
-                <h2>Dimensión 04</h2>
+                <h2>Dimensión 2.4</h2>
                 <h1>Seguridad y Control</h1>
             </div>
             <div class="content-grid">
-                <div class="content-main">
-                    <ul class="hallazgos-list">
-                        <li><strong>Vacío Legal Regional:</strong> Sin políticas de seguridad adaptadas a los riesgos locales.</li>
-                        <li><strong>Vulnerabilidad de Identidad:</strong> Acceso al SIGA sin Autenticación Multifactor (MFA).</li>
-                        <li><strong>Riesgo de Datos:</strong> Respaldos no automatizados localmente (dependencia de la nube central).</li>
-                        <li><strong>Accesos Físicos:</strong> Zonas críticas de TI con validaciones manuales poco trazables.</li>
+                <div class="text-panel">
+                    <p class="intro-text">Se evaluaron los mecanismos actuales de protección, control, respaldo y
+                        resguardo de la información tecnológica de la UPeU Sede Juliaca, frente a riesgos y
+                        ciberseguridad.</p>
+
+                    <h3 class="section-title">Situación Encontrada (Hallazgos)</h3>
+                    <div class="hallazgo"><strong>01 — Ausencia de políticas regionales</strong> No se evidencia una
+                        adaptación local de las políticas de seguridad. Se opera bajo lineamientos de Lima, sin
+                        contemplar riesgos específicos del campus físico.</div>
+                    <div class="hallazgo"><strong>02 — Riesgos de identidad en SIGA</strong> El acceso a plataformas
+                        críticas no cuenta con mecanismos de Autenticación Multifactor (MFA) obligatorios, elevando el
+                        riesgo de suplantación y accesos no autorizados.</div>
+                    <div class="hallazgo"><strong>03 — Respaldos no automatizados localmente</strong> La Sede Juliaca no
+                        realiza respaldos locales periódicos ni automatizados. Implica dependencia crítica de la
+                        conectividad con Lima.</div>
+                    <div class="hallazgo"><strong>04 — Control de accesos vulnerables</strong> El ingreso a áreas
+                        críticas depende de validaciones manuales, generando brechas significativas en la trazabilidad
+                        física.</div>
+
+                    <h3 class="section-title">Evidencia y Sustento</h3>
+                    <ul class="evidencia-list">
+                        <li>Falta directiva interna socializada sobre protección de datos personales (Ley 29733).</li>
+                        <li>Falta de manuales de privilegios de acceso al SIGA.</li>
+                        <li>Pruebas de restauración y DRP inexistentes durante el último año académico.</li>
+                        <li>Ausencia de auditorías periódicas de registros de acceso (logs).</li>
                     </ul>
-                </div>
-                <div class="impact-card">
-                    <div>
-                        <h3>⚠️ Impacto Crítico</h3>
-                        <p style="font-size: 1.15rem; line-height: 1.7;">Exposición a multas de la Ley 29733 (hasta 100 UIT) y alto riesgo de alteración de registros académicos.</p>
+
+                    <h3 class="section-title">Análisis de Impacto</h3>
+                    <table class="impact-table">
+                        <tr>
+                            <th>Consecuencia</th>
+                            <th>Descripción</th>
+                        </tr>
+                        <tr>
+                            <td>Alteración de registros</td>
+                            <td>Riesgo de modificación no autorizada de calificaciones en SIGA.</td>
+                        </tr>
+                        <tr>
+                            <td>Sanciones legales</td>
+                            <td>Exposición a multas por la Ley de Protección de Datos Personales (hasta 100 UIT).</td>
+                        </tr>
+                        <tr>
+                            <td>Interrupción de servicios</td>
+                            <td>Falta de plan de continuidad local paraliza trámites ante caídas de central.</td>
+                        </tr>
+                    </table>
+
+                    <div class="valoracion-box">
+                        <strong>Valoración del Nivel Actual — Seguridad y Control</strong>
+                        Nivel 1 — Controles básicos no institucionalizados: Nivel de seguridad reactivo y dependiente de
+                        la infraestructura central, careciendo de automatización de controles y monitoreo.
                     </div>
-                    <div class="maturity-badge">Nivel de Madurez: 1</div>
+                </div>
+                <div class="content-full-img">
+                    <img src="../ChatGPT Image 12 may 2026, 11_38_41 p.m.png" alt="Seguridad y Control"
+                        class="infographic">
                 </div>
             </div>
         </div>
 
-        <!-- Slide 5: Dimensión 5 -->
+        <!-- Slide 5: Madurez Global -->
         <div class="slide" id="slide-5">
             <div class="slide-header">
-                <h2>Dimensión 05</h2>
-                <h1>Madurez de Procesos COBIT</h1>
+                <h2>Dimensión 2.5</h2>
+                <h1>Nivel de Madurez Global</h1>
+                <p style="color: var(--text-muted); font-size: 1.1rem; margin-top: -10px;">
+                    Valoración COBIT 2019 (CPM) - Sede Juliaca[cite: 617]
+                </p>
             </div>
-            <div style="display: flex; gap: 3rem; align-items: stretch; height: 100%;">
-                <div style="flex: 1.5;">
-                    <table>
+
+            <div class="content-grid"
+                style="grid-template-columns: 1.2fr 1fr; gap: 1.5rem; height: 62vh; align-items: start;">
+
+                <div style="display: flex; flex-direction: column; gap: 0.8rem; overflow-y: auto; padding-right: 10px;">
+
+                    <table style="font-size: 0.8rem; margin-top: 0;">
                         <thead>
                             <tr>
-                                <th>Proceso Priorizado</th>
-                                <th>Lvl</th>
-                                <th>Justificación AS-IS</th>
+                                <th style="padding: 0.5rem;">Aspecto Evaluado[cite: 620]</th>
+                                <th style="padding: 0.5rem; text-align: center;">Nivel</th>
+                                <th style="padding: 0.5rem;">Situación AS-IS</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>EDM01</strong> (Gobernanza)</td>
-                                <td><span class="lvl-pill">0</span></td>
-                                <td>No existe Comité formal.</td>
+                                <td>Gestión de Servicios TI</td>
+                                <td style="text-align: center;"><span class="lvl-pill">1</span></td>
+                                <td>Reactivo, sin catálogo formal.</td>
                             </tr>
                             <tr>
-                                <td><strong>APO13</strong> (Seguridad)</td>
-                                <td><span class="lvl-pill">1</span></td>
-                                <td>Sin MFA ni adaptación local.</td>
+                                <td>Gestión de Incidentes</td>
+                                <td style="text-align: center;"><span class="lvl-pill">1</span></td>
+                                <td>Sin ITSM, soporte vía correos.</td>
                             </tr>
                             <tr>
-                                <td><strong>DSS02</strong> (Incidentes)</td>
-                                <td><span class="lvl-pill">1</span></td>
-                                <td>Sin ITSM; atención informal.</td>
+                                <td>Seguridad y Privacidad</td>
+                                <td style="text-align: center;"><span class="lvl-pill">1</span></td>
+                                <td>Sin MFA ni directiva de datos.</td>
                             </tr>
                             <tr>
-                                <td><strong>MEA01</strong> (Monitoreo)</td>
-                                <td><span class="lvl-pill">0</span></td>
-                                <td>Inexistencia total de KPIs.</td>
+                                <td>Innovación (IA/Visión Art.)</td>
+                                <td style="text-align: center;"><span class="lvl-pill">1</span></td>
+                                <td>Sin portafolio regional.</td>
+                            </tr>
+                            <tr>
+                                <td>Monitoreo y KPIs</td>
+                                <td style="text-align: center;"><span class="lvl-pill"
+                                        style="background:#4a5568;">0</span></td>
+                                <td>Inexistencia total de indicadores.[cite: 621]</td>
                             </tr>
                         </tbody>
                     </table>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem;">
+                        <div class="impact-card"
+                            style="padding: 0.8rem; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2);">
+                            <h3 style="font-size: 0.8rem; margin-bottom: 3px; color: #f87171;">⏱️ Respuesta Lenta</h3>
+                            <p style="font-size: 0.7rem; color: #cbd5e1;">Falta de procesos y autonomía local.[cite:
+                                634]</p>
+                        </div>
+                        <div class="impact-card" style="padding: 0.8rem; background: rgba(192, 86, 33, 0.1);">
+                            <h3 style="font-size: 0.8rem; margin-bottom: 3px;">📉 Desalineación</h3>
+                            <p style="font-size: 0.7rem; color: #cbd5e1;">Inversiones no responden a Juliaca.[cite: 635]
+                            </p>
+                        </div>
+                        <div class="impact-card" style="padding: 0.8rem; background: rgba(255, 255, 255, 0.05);">
+                            <h3 style="font-size: 0.8rem; margin-bottom: 3px; color: var(--text-muted);">👎 Baja
+                                Confianza</h3>
+                            <p style="font-size: 0.7rem; color: #cbd5e1;">Percepción de tecnología inestable.[cite: 634]
+                            </p>
+                        </div>
+                        <div class="impact-card" style="padding: 0.8rem; background: rgba(255, 255, 255, 0.05);">
+                            <h3 style="font-size: 0.8rem; margin-bottom: 3px; color: var(--text-muted);">🛑 Riesgo
+                                Continuidad</h3>
+                            <p style="font-size: 0.7rem; color: #cbd5e1;">Dependencia de técnicos específicos.[cite:
+                                635]</p>
+                        </div>
+                    </div>
+
+                    <div
+                        style="background: var(--glass); border-radius: 12px; padding: 0.8rem; border-left: 5px solid var(--accent);">
+                        <p style="font-size: 0.85rem; line-height: 1.4; margin: 0;">
+                            <strong class="accent">RESULTADO:</strong> La sede se ubica en <span
+                                class="conclusion-highlight">Nivel 1 (Inicial)</span>.
+                            Marcada brecha con la visión "I Will Go 2.0" y el PETI.[cite: 622-624]
+                        </p>
+                    </div>
                 </div>
-                <div class="impact-card" style="flex: 1; text-align: center; justify-content: center;">
-                    <p style="color: var(--accent); font-weight: 700; letter-spacing: 2px;">ESTADO ACTUAL</p>
-                    <h1 style="font-size: 7rem; color: #fff; margin: 10px 0; text-shadow: 0 0 30px rgba(237,137,54,0.3);">0.7</h1>
-                    <p style="font-size: 1.5rem; font-weight: 600;">NIVEL 1: INICIAL</p>
-                    <p style="margin-top: 1.5rem; color: var(--text-muted); font-size: 1.1rem;">La gestión depende de conocimientos individuales y acciones heroicas, no de procesos.</p>
+
+                <div style="height: 100%; display: flex; flex-direction: column; gap: 10px;">
+                    <div
+                        style="flex-grow: 1; border: 1px solid var(--glass); border-radius: 15px; overflow: hidden; background: #000; display: flex; align-items: center; justify-content: center;">
+                        <img src="../ChatGPT Image 12 may 2026, 11_45_03 p.m.png" alt="Infografía Madurez Global"
+                            style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                    </div>
+
+                    <div
+                        style="background: rgba(0,0,0,0.4); padding: 1rem; border-radius: 15px; border: 1px dashed var(--accent);">
+                        <h3
+                            style="color: var(--accent); font-size: 0.9rem; margin-bottom: 5px; display: flex; align-items: center; gap: 8px;">
+                            📋 Evidencia y Sustento (Auditoría)
+                        </h3>
+                        <ul style="list-style: none; font-size: 0.75rem; color: #94a3b8; padding: 0; margin: 0;">
+                            <li style="margin-bottom: 3px;">• Registro de asistencia manual (PETI Pág. 17).[cite: 626]
+                            </li>
+                            <li style="margin-bottom: 3px;">• Decisiones centralizadas en Lima sin foco regional.[cite:
+                                627, 628]</li>
+                            <li style="margin-bottom: 3px;">• Red Wi-Fi saturada y mantenimiento reactivo.[cite: 629,
+                                630]</li>
+                            <li>• Sin políticas de MFA ni manuales de privilegio en SIGA.[cite: 631]</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -458,72 +778,281 @@
         <!-- Slide 6: Matriz Consolidada -->
         <div class="slide" id="slide-6">
             <div class="slide-header">
-                <h2>Resumen Ejecutivo</h2>
-                <h1>Matriz AS-IS Consolidada</h1>
+                <h2>Conclusión y Resumen</h2>
+                <h1>Diagnóstico de Procesos Priorizados</h1>
+                <p style="color: var(--text-muted); font-size: 1.1rem; margin-top: -10px;">
+                    Insumo estratégico para el diseño del Modelo TO-BE (Fase 3)
+                </p>
             </div>
-            <div style="overflow-y: auto; flex: 1;">
-                <table style="font-size: 0.95rem;">
-                    <thead>
-                        <tr>
-                            <th>Dimensión</th>
-                            <th>Hallazgos Principales</th>
-                            <th>Impacto en el Negocio</th>
-                            <th>Lvl</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Procesos</strong></td>
-                            <td>Soporte reactivo y asistencia manual.</td>
-                            <td>Pérdida de tiempo lectivo y desgaste.</td>
-                            <td><span class="lvl-pill">1</span></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Gobierno</strong></td>
-                            <td>Sin Comité Regional; centralización en Lima.</td>
-                            <td>Burocracia y retraso en innovación local.</td>
-                            <td><span class="lvl-pill">1</span></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Tecnología</strong></td>
-                            <td>Red saturada; ausencia de IA/Biometría.</td>
-                            <td>Interrupción de servicios 4.0.</td>
-                            <td><span class="lvl-pill">1</span></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Seguridad</strong></td>
-                            <td>Sin políticas locales ni MFA en SIGA.</td>
-                            <td>Alta vulnerabilidad ante fraude académico.</td>
-                            <td><span class="lvl-pill">1</span></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Madurez</strong></td>
-                            <td>Ausencia total de indicadores (KPIs).</td>
-                            <td>Imposibilidad de medir el valor de TI.</td>
-                            <td><span class="lvl-pill">0-1</span></td>
-                        </tr>
-                    </tbody>
-                </table>
+
+            <div class="content-grid"
+                style="grid-template-columns: 1fr 1.6fr; gap: 2rem; height: 65vh; align-items: stretch;">
+
+                <div style="display: flex; flex-direction: column; gap: 1.2rem; height: 100%;">
+
+                    <div
+                        style="background: linear-gradient(135deg, rgba(192, 86, 33, 0.1), rgba(26, 54, 93, 0.3)); border-radius: 20px; padding: 1.5rem; border: 1px solid var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                        <h3
+                            style="color: var(--accent); font-size: 1.3rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 10px;">
+                            🎯 Resumen del Diagnóstico
+                        </h3>
+                        <p style="font-size: 0.95rem; line-height: 1.6; color: #e2e8f0; margin: 0;">
+                            La Sede Juliaca presenta un <span class="conclusion-highlight">Nivel Promedio de 0.7 (Nivel
+                                1)</span>. Se identifica un <span style="color: #f87171; font-weight: 700;">Nivel
+                                0</span> en procesos críticos de <strong>Gobernanza (EDM01)</strong>, <strong>Riesgo
+                                (EDM03)</strong> y <strong>Monitoreo (MEA01)</strong>, evidenciando una gestión
+                            tecnológica reactiva y dependiente del conocimiento individual[cite: 2242-2245, 2316].
+                        </p>
+                    </div>
+
+                    <div
+                        style="flex-grow: 1; overflow-y: auto; background: rgba(0,0,0,0.2); border-radius: 15px; border: 1px solid var(--glass); padding-right: 5px;">
+                        <table style="font-size: 0.72rem; width: 100%; border-spacing: 0 4px; margin-top: 0;">
+                            <thead style="position: sticky; top: 0; background: var(--bg-dark); z-index: 10;">
+                                <tr>
+                                    <th style="padding: 0.6rem;">Dominio / Proceso</th>
+                                    <th style="text-align: center;">Lvl</th>
+                                    <th>Sustento AS-IS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="background: rgba(239, 68, 68, 0.05);">
+                                    <td><strong>EDM01</strong> Gobernanza</td>
+                                    <td style="text-align: center;"><span class="lvl-pill"
+                                            style="background:#ef4444;">0</span></td>
+                                    <td>Sin Comité formal ni resolución.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>EDM02</strong> Beneficios</td>
+                                    <td style="text-align: center;"><span class="lvl-pill">1</span></td>
+                                    <td>Inversiones sin medición de valor.</td>
+                                </tr>
+                                <tr style="background: rgba(239, 68, 68, 0.05);">
+                                    <td><strong>EDM03</strong> Riesgos</td>
+                                    <td style="text-align: center;"><span class="lvl-pill"
+                                            style="background:#ef4444;">0</span></td>
+                                    <td>Sin gestión de riesgos activa.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>APO13</strong> Seguridad</td>
+                                    <td style="text-align: center;"><span class="lvl-pill">1</span></td>
+                                    <td>Sin MFA en SIGA ni directiva local.</td>
+                                </tr>
+                                <tr style="background: rgba(239, 68, 68, 0.05);">
+                                    <td><strong>MEA01</strong> Monitoreo</td>
+                                    <td style="text-align: center;"><span class="lvl-pill"
+                                            style="background:#ef4444;">0</span></td>
+                                    <td>Inexistencia total de KPIs/SLAs.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 15px; height: 100%;">
+                    <div
+                        style="flex-grow: 1; border: 1px solid var(--glass); border-radius: 24px; overflow: hidden; background: #000; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+                        <img src="../ChatGPT Image 12 may 2026, 11_53_13 p.m.png"
+                            alt="Infografía de Procesos Priorizados"
+                            style="width: 100%; height: 100%; object-fit: contain; padding: 10px;">
+
+                        <div
+                            style="position: absolute; bottom: 15px; right: 15px; background: rgba(0,0,0,0.8); padding: 10px 20px; border-radius: 12px; border: 1px solid var(--accent); font-size: 0.75rem;">
+                            <strong class="accent">Nivel Meta:</strong> 3 (Definido) para 2028[cite: 2322].
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; font-size: 0.8rem;">
+                        <div
+                            style="padding: 10px; background: var(--glass); border-radius: 12px; border-left: 3px solid #ef4444;">
+                            <strong style="color: #ef4444;">EDM / APO</strong><br>Gobierno y Planificación
+                        </div>
+                        <div
+                            style="padding: 10px; background: var(--glass); border-radius: 12px; border-left: 3px solid var(--accent);">
+                            <strong class="accent">BAI</strong><br>Construcción y Soluciones
+                        </div>
+                        <div
+                            style="padding: 10px; background: var(--glass); border-radius: 12px; border-left: 3px solid #94a3b8;">
+                            <strong style="color: #94a3b8;">DSS / MEA</strong><br>Soporte y Monitoreo
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
-
-        <!-- Slide 7: Conclusión -->
         <div class="slide" id="slide-7">
             <div class="slide-header">
-                <h2>Veredicto Final</h2>
-                <h1>Conclusión del Diagnóstico</h1>
+                <h2>Fase 2: Conclusión de Diagnóstico</h2>
+                <h1>Matriz AS-IS Consolidada</h1>
+                <p style="color: var(--text-muted); font-size: 1.1rem; margin-top: -10px;">Análisis integral de brechas
+                    y sustento de auditoría - Sede Juliaca</p>
             </div>
-            <div class="conclusion-box">
-                <p>La Sede Juliaca opera bajo un modelo <span class="conclusion-highlight">predominantemente reactivo</span> que genera una brecha crítica con la visión de excelencia tecnológica al 2028.</p>
-                <br>
-                <p>La <span class="conclusion-highlight">dependencia absoluta de Lima</span> y la falta de procesos formalizados bloquean la agilidad necesaria para implementar soluciones de vanguardia.</p>
-                <br>
-                <p>Es <span class="conclusion-highlight">URGENTE</span> migrar hacia el modelo TO-BE para empoderar a la sede y automatizar la gestión mediante <span class="conclusion-highlight">Visión Artificial y Biometría</span>.</p>
+
+            <div class="content-grid" style="grid-template-columns: 2.5fr 1fr; gap: 1.5rem; height: 65vh;">
+
+                <div
+                    style="overflow-y: auto; background: rgba(0,0,0,0.2); border-radius: 20px; border: 1px solid var(--glass); padding: 10px;">
+                    <table
+                        style="width: 100%; border-collapse: separate; border-spacing: 0 8px; font-size: 0.85rem; margin-top: 0;">
+                        <thead style="position: sticky; top: 0; background: var(--bg-dark); z-index: 10;">
+                            <tr>
+                                <th style="padding: 1rem;">Dimensión</th>
+                                <th>Hallazgos y Impacto Crítico</th>
+                                <th style="text-align: center;">Nivel</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td
+                                    style="font-weight: 700; color: var(--accent); vertical-align: middle; border-left: 4px solid var(--accent);">
+                                    <i class="fa-solid fa-gears"></i> Procesos de TI
+                                </td>
+                                <td>
+                                    <strong>Hallazgo:</strong> Soporte reactivo y asistencia manual (PETI, Pág. 17).<br>
+                                    <span style="color: #f87171;">🔴 Impacto:</span> Cuellos de botella y pérdida de
+                                    tiempo lectivo efectivo.
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;"><span class="lvl-pill">1</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td
+                                    style="font-weight: 700; color: var(--accent); vertical-align: middle; border-left: 4px solid var(--accent);">
+                                    <i class="fa-solid fa-sitemap"></i> Gobierno
+                                </td>
+                                <td>
+                                    <strong>Hallazgo:</strong> Inexistencia de Comité Regional. Decisiones centralizadas
+                                    en Lima.<br>
+                                    <span style="color: #f87171;">🔴 Impacto:</span> Retraso en innovación y
+                                    desalineación regional.
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;"><span class="lvl-pill">1</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td
+                                    style="font-weight: 700; color: var(--accent); vertical-align: middle; border-left: 4px solid var(--accent);">
+                                    <i class="fa-solid fa-microchip"></i> Tecnología
+                                </td>
+                                <td>
+                                    <strong>Hallazgo:</strong> Red Wi-Fi saturada y mantenimiento reactivo.<br>
+                                    <span style="color: #f87171;">🔴 Impacto:</span> Interrupción de clases híbridas e
+                                    insatisfacción académica.
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;"><span class="lvl-pill">1</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td
+                                    style="font-weight: 700; color: var(--accent); vertical-align: middle; border-left: 4px solid var(--accent);">
+                                    <i class="fa-solid fa-shield-halved"></i> Seguridad
+                                </td>
+                                <td>
+                                    <strong>Hallazgo:</strong> Sin políticas Ley 29733, sin MFA en SIGA ni DRP
+                                    local.<br>
+                                    <span style="color: #f87171;">🔴 Impacto:</span> Vulnerabilidad ante fraude y multas
+                                    de hasta 100 UIT.
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;"><span class="lvl-pill">1</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td
+                                    style="font-weight: 700; color: var(--accent); vertical-align: middle; border-left: 4px solid var(--accent);">
+                                    <i class="fa-solid fa-chart-line"></i> Madurez
+                                </td>
+                                <td>
+                                    <strong>Hallazgo:</strong> Ausencia total de indicadores de gestión (KPIs).<br>
+                                    <span style="color: #f87171;">🔴 Impacto:</span> Imposibilidad de medir o demostrar
+                                    el valor real de TI.
+                                </td>
+                                <td style="text-align: center; vertical-align: middle;"><span class="lvl-pill"
+                                        style="background: #4a5568;">0-1</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div
+                        style="background: rgba(192, 86, 33, 0.1); border-radius: 20px; padding: 1.5rem; border: 1px dashed var(--accent);">
+                        <h3
+                            style="color: var(--accent); font-size: 1.1rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 1px;">
+                            📋 Sustento Técnico
+                        </h3>
+                        <ul
+                            style="list-style: none; padding: 0; font-size: 0.85rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 12px;">
+                            <li><i class="fa-solid fa-circle-check" style="color: var(--accent);"></i> Inexistencia de
+                                catálogo formal de servicios regional.</li>
+                            <li><i class="fa-solid fa-circle-check" style="color: var(--accent);"></i> Ausencia
+                                documentada de KPIs y SLAs de soporte.</li>
+                            <li><i class="fa-solid fa-circle-check" style="color: var(--accent);"></i> Carencia de
+                                manuales de mantenimiento preventivo.</li>
+                            <li><i class="fa-solid fa-circle-check" style="color: var(--accent);"></i> Interoperabilidad
+                                nula verificada: Ingresos vs RRHH.</li>
+                        </ul>
+                    </div>
+
+                    <div
+                        style="background: var(--glass); border-radius: 20px; padding: 1.2rem; text-align: center; border: 1px solid var(--glass);">
+                        <p style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Promedio
+                            Global AS-IS</p>
+                        <h2 style="font-size: 3rem; margin: 5px 0;">0.7</h2>
+                        <span class="maturity-badge" style="margin-top: 0; background: #ef4444;">ESTADO: CRÍTICO</span>
+                    </div>
+                </div>
+
             </div>
         </div>
+
+        <div class="slide" id="slide-8">
+            <div class="slide-header">
+                <h2>Cierre de Fase</h2>
+                <h1>Veredicto del Diagnóstico</h1>
+            </div>
+
+            <div class="content-grid" style="grid-template-columns: 1.5fr 1fr; gap: 2.5rem; height: 60vh;">
+
+                <div class="conclusion-box" style="padding: 2.5rem; font-size: 1.25rem;">
+                    <p>La Sede Juliaca cuenta con una gestión <span class="conclusion-highlight">predominantemente
+                            reactiva</span>. La centralización y los procesos manuales (PETI Pág. 17) impiden que la
+                        tecnología sea un habilitador estratégico.</p>
+
+                    <div style="margin-top: 2rem; display: grid; gap: 1.2rem;">
+                        <div
+                            style="background: rgba(239, 68, 68, 0.1); padding: 1rem; border-radius: 15px; border-left: 5px solid #ef4444;">
+                            <p style="font-size: 1.1rem; margin: 0;"><strong>Crítico:</strong> Nivel 0 en Procesos COBIT
+                                clave (EDM01, EDM03, APO05, MEA01).</p>
+                        </div>
+                        <div
+                            style="background: rgba(237, 137, 54, 0.1); padding: 1rem; border-radius: 15px; border-left: 5px solid var(--accent);">
+                            <p style="font-size: 1.1rem; margin: 0;"><strong>Brecha Confirmada:</strong> Distancia
+                                significativa con la visión "I Will Go 2.0!".</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    style="display: flex; flex-direction: column; justify-content: center; gap: 2rem; text-align: center;">
+                    <div
+                        style="background: var(--glass); padding: 2rem; border-radius: 30px; border: 1px solid var(--accent);">
+                        <p style="color: var(--accent); font-weight: 700; letter-spacing: 2px;">PRÓXIMO PASO</p>
+                        <h3 style="font-size: 2.2rem; margin: 10px 0;">FASE 3: TO-BE</h3>
+                        <p style="color: var(--text-muted);">Definición de Niveles Objetivo y Hoja de Ruta de Mejora.
+                        </p>
+                    </div>
+
+                    <div
+                        style="padding: 1rem; border-radius: 20px; background: linear-gradient(to right, #1a365d, #c05621);">
+                        <p style="font-weight: 600; margin: 0;">META: EXCELENCIA TECNOLÓGICA 2028</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div>
 
-    <div class="slide-counter" id="counter">1 / 8</div>
+    <div class="slide-counter" id="counter">1 / 7</div>
     <div class="progress-bar" id="progress"></div>
 
     <div class="controls">
@@ -543,6 +1072,12 @@
             });
             progress.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
             counter.innerText = `${currentSlide + 1} / ${slides.length}`;
+
+            // Auto scroll top when changing slides
+            const activeTextPanel = document.querySelector('.slide.active .text-panel');
+            if (activeTextPanel) {
+                activeTextPanel.scrollTop = 0;
+            }
         }
 
         function nextSlide() {
@@ -560,11 +1095,12 @@
         }
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowRight') nextSlide();
             if (e.key === 'ArrowLeft') prevSlide();
         });
 
         updateSlide();
     </script>
 </body>
+
 </html>
