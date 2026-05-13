@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación Fase 2: AS-IS - UPeU</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #c05621;
+            --accent: #ed8936;
+            --bg-dark: #0f172a;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: rgba(30, 41, 59, 0.8);
+            --glass: rgba(255, 255, 255, 0.05);
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            z-index: -2;
+        }
+
+        .presentation-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide {
+            position: absolute;
+            width: 90%;
+            max-width: 1200px;
+            height: 80vh;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass);
+            border-radius: 32px;
+            padding: 3.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.9) translateY(30px);
+            transition: var(--transition);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+        }
+
+        .slide-header {
+            margin-bottom: 2.5rem;
+            border-left: 6px solid var(--accent);
+            padding-left: 2rem;
+        }
+
+        .slide-header h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .slide-header h2 {
+            font-size: 1.6rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 400;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3rem;
+            height: 100%;
+        }
+
+        .content-main {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .hallazgos-list {
+            list-style: none;
+        }
+
+        .hallazgos-list li {
+            position: relative;
+            padding-left: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #e2e8f0;
+        }
+
+        .hallazgos-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        .impact-card {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 24px;
+            padding: 2rem;
+            border: 1px solid var(--glass);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .impact-card h3 {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .maturity-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.6rem 2rem;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            box-shadow: 0 10px 20px -5px rgba(192, 86, 33, 0.4);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+            margin-top: 1rem;
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.05);
+            text-align: left;
+            padding: 1.2rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            border-radius: 8px;
+        }
+
+        td {
+            padding: 1.2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid var(--glass);
+            border-bottom: 1px solid var(--glass);
+            vertical-align: top;
+            font-size: 1.05rem;
+        }
+
+        td:first-child { border-left: 1px solid var(--glass); border-radius: 12px 0 0 12px; }
+        td:last-child { border-right: 1px solid var(--glass); border-radius: 0 12px 12px 0; }
+
+        .lvl-pill {
+            background: var(--secondary);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 3rem;
+            right: 4rem;
+            display: flex;
+            gap: 1.5rem;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: var(--accent);
+            border: none;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            transition: var(--transition);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: var(--secondary);
+        }
+
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 6px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+        }
+
+        .conclusion-box {
+            background: linear-gradient(135deg, rgba(192, 86, 33, 0.1), rgba(26, 54, 93, 0.2));
+            padding: 3rem;
+            border-radius: 28px;
+            border: 1px solid rgba(237, 137, 54, 0.3);
+            font-size: 1.5rem;
+            line-height: 1.8;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .conclusion-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 10rem;
+            color: rgba(237, 137, 54, 0.1);
+            font-family: serif;
+        }
+
+        .conclusion-highlight {
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration: underline decoration-thickness(2px);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 3rem;
+            left: 4rem;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+    
+    <div class="presentation-container">
+        <!-- Slide 0: Title -->
+        <div class="slide active" id="slide-0">
+            <div class="slide-header">
+                <h2>Universidad Peruana Unión</h2>
+                <h1>DIAGNÓSTICO AS-IS</h1>
+                <p style="font-size: 1.8rem; color: var(--text-muted); margin-top: 10px;">Fase 2: ¿Dónde estamos ahora?</p>
+            </div>
+            <div style="margin-top: 3rem;">
+                <p style="font-size: 1.4rem; max-width: 850px; line-height: 1.8; color: #cbd5e1;">
+                    Evaluación exhaustiva de la gestión tecnológica en la <strong>Sede Juliaca</strong>, 
+                    analizando la brecha entre la realidad operativa actual y la visión estratégica 2028 bajo el marco 
+                    <strong>COBIT 2019</strong>.
+                </p>
+                <div class="maturity-badge">Plan de Gobierno TI 2025-2028</div>
+            </div>
+        </div>
+
+        <!-- Slide 1: Dimensión 1 -->
+        <div class="slide" id="slide-1">
+            <div class="slide-header">
+                <h2>Dimensión 01</h2>
+                <h1>Procesos de TI</h1>
+            </div>
+            <div class="content-grid">
+                <div class="content-main">
+                    <ul class="hallazgos-list">
+                        <li><strong>Soporte Reactivo:</strong> Se atienden incidencias solo bajo reporte, sin clasificación formal.</li>
+                        <li><strong>Mesa de Ayuda Inexistente:</strong> Falta de plataforma ITSM unificada entre las sedes.</li>
+                        <li><strong>Carga Administrativa:</strong> Registro de asistencia docente manual y lento (Pág. 17 PETI).</li>
+                        <li><strong>Silos de Datos:</strong> Los módulos de Juliaca operan aislados de la central Lima.</li>
+                    </ul>
+                </div>
+                <div class="impact-card">
+                    <div>
+                        <h3>⚠️ Impacto Crítico</h3>
+                        <p style="font-size: 1.15rem; line-height: 1.7;">Cuellos de botella en el ingreso al campus. El personal docente pierde entre 10 y 15 minutos por sesión en tareas manuales.</p>
+                    </div>
+                    <div class="maturity-badge">Nivel de Madurez: 1</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Dimensión 2 -->
+        <div class="slide" id="slide-2">
+            <div class="slide-header">
+                <h2>Dimensión 02</h2>
+                <h1>Estructura y Gobierno</h1>
+            </div>
+            <div class="content-grid">
+                <div class="content-main">
+                    <ul class="hallazgos-list">
+                        <li><strong>Centralización Extrema:</strong> Decisiones de impacto estratégico dependen totalmente de Lima.</li>
+                        <li><strong>Falta de Órgano Local:</strong> No existe un Comité de TI en Juliaca con poder de decisión.</li>
+                        <li><strong>Gestión Reactiva:</strong> Inversiones basadas en urgencias del momento, no en un portafolio.</li>
+                        <li><strong>Participación Limitada:</strong> La alta dirección local percibe a TI solo como apoyo logístico.</li>
+                    </ul>
+                </div>
+                <div class="impact-card">
+                    <div>
+                        <h3>⚠️ Impacto Crítico</h3>
+                        <p style="font-size: 1.15rem; line-height: 1.7;">Retraso en proyectos de innovación como Visión Artificial por falta de priorización en la cartera central.</p>
+                    </div>
+                    <div class="maturity-badge">Nivel de Madurez: 1</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Dimensión 3 -->
+        <div class="slide" id="slide-3">
+            <div class="slide-header">
+                <h2>Dimensión 03</h2>
+                <h1>Tecnología e Infraestructura</h1>
+            </div>
+            <div class="content-grid">
+                <div class="content-main">
+                    <ul class="hallazgos-list">
+                        <li><strong>Red Saturada:</strong> Wi-Fi con interrupciones constantes en horas pico académicas.</li>
+                        <li><strong>Brecha de Innovación:</strong> Sin tecnología de biometría o IA para automatización.</li>
+                        <li><strong>Mantenimiento Crítico:</strong> Intervenciones técnicas solo tras el fallo del servicio.</li>
+                        <li><strong>Sistemas Obsoletos:</strong> Los accesos físicos al campus son manuales y generan colas.</li>
+                    </ul>
+                </div>
+                <div class="impact-card">
+                    <div>
+                        <h3>⚠️ Impacto Crítico</h3>
+                        <p style="font-size: 1.15rem; line-height: 1.7;">Interrupción de clases virtuales e híbridas. Frustración en la experiencia de aprendizaje del alumnado.</p>
+                    </div>
+                    <div class="maturity-badge">Nivel de Madurez: 1</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Dimensión 4 -->
+        <div class="slide" id="slide-4">
+            <div class="slide-header">
+                <h2>Dimensión 04</h2>
+                <h1>Seguridad y Control</h1>
+            </div>
+            <div class="content-grid">
+                <div class="content-main">
+                    <ul class="hallazgos-list">
+                        <li><strong>Vacío Legal Regional:</strong> Sin políticas de seguridad adaptadas a los riesgos locales.</li>
+                        <li><strong>Vulnerabilidad de Identidad:</strong> Acceso al SIGA sin Autenticación Multifactor (MFA).</li>
+                        <li><strong>Riesgo de Datos:</strong> Respaldos no automatizados localmente (dependencia de la nube central).</li>
+                        <li><strong>Accesos Físicos:</strong> Zonas críticas de TI con validaciones manuales poco trazables.</li>
+                    </ul>
+                </div>
+                <div class="impact-card">
+                    <div>
+                        <h3>⚠️ Impacto Crítico</h3>
+                        <p style="font-size: 1.15rem; line-height: 1.7;">Exposición a multas de la Ley 29733 (hasta 100 UIT) y alto riesgo de alteración de registros académicos.</p>
+                    </div>
+                    <div class="maturity-badge">Nivel de Madurez: 1</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Dimensión 5 -->
+        <div class="slide" id="slide-5">
+            <div class="slide-header">
+                <h2>Dimensión 05</h2>
+                <h1>Madurez de Procesos COBIT</h1>
+            </div>
+            <div style="display: flex; gap: 3rem; align-items: stretch; height: 100%;">
+                <div style="flex: 1.5;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Proceso Priorizado</th>
+                                <th>Lvl</th>
+                                <th>Justificación AS-IS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>EDM01</strong> (Gobernanza)</td>
+                                <td><span class="lvl-pill">0</span></td>
+                                <td>No existe Comité formal.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>APO13</strong> (Seguridad)</td>
+                                <td><span class="lvl-pill">1</span></td>
+                                <td>Sin MFA ni adaptación local.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>DSS02</strong> (Incidentes)</td>
+                                <td><span class="lvl-pill">1</span></td>
+                                <td>Sin ITSM; atención informal.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>MEA01</strong> (Monitoreo)</td>
+                                <td><span class="lvl-pill">0</span></td>
+                                <td>Inexistencia total de KPIs.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="impact-card" style="flex: 1; text-align: center; justify-content: center;">
+                    <p style="color: var(--accent); font-weight: 700; letter-spacing: 2px;">ESTADO ACTUAL</p>
+                    <h1 style="font-size: 7rem; color: #fff; margin: 10px 0; text-shadow: 0 0 30px rgba(237,137,54,0.3);">0.7</h1>
+                    <p style="font-size: 1.5rem; font-weight: 600;">NIVEL 1: INICIAL</p>
+                    <p style="margin-top: 1.5rem; color: var(--text-muted); font-size: 1.1rem;">La gestión depende de conocimientos individuales y acciones heroicas, no de procesos.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Matriz Consolidada -->
+        <div class="slide" id="slide-6">
+            <div class="slide-header">
+                <h2>Resumen Ejecutivo</h2>
+                <h1>Matriz AS-IS Consolidada</h1>
+            </div>
+            <div style="overflow-y: auto; flex: 1;">
+                <table style="font-size: 0.95rem;">
+                    <thead>
+                        <tr>
+                            <th>Dimensión</th>
+                            <th>Hallazgos Principales</th>
+                            <th>Impacto en el Negocio</th>
+                            <th>Lvl</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Procesos</strong></td>
+                            <td>Soporte reactivo y asistencia manual.</td>
+                            <td>Pérdida de tiempo lectivo y desgaste.</td>
+                            <td><span class="lvl-pill">1</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gobierno</strong></td>
+                            <td>Sin Comité Regional; centralización en Lima.</td>
+                            <td>Burocracia y retraso en innovación local.</td>
+                            <td><span class="lvl-pill">1</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tecnología</strong></td>
+                            <td>Red saturada; ausencia de IA/Biometría.</td>
+                            <td>Interrupción de servicios 4.0.</td>
+                            <td><span class="lvl-pill">1</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Seguridad</strong></td>
+                            <td>Sin políticas locales ni MFA en SIGA.</td>
+                            <td>Alta vulnerabilidad ante fraude académico.</td>
+                            <td><span class="lvl-pill">1</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Madurez</strong></td>
+                            <td>Ausencia total de indicadores (KPIs).</td>
+                            <td>Imposibilidad de medir el valor de TI.</td>
+                            <td><span class="lvl-pill">0-1</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 7: Conclusión -->
+        <div class="slide" id="slide-7">
+            <div class="slide-header">
+                <h2>Veredicto Final</h2>
+                <h1>Conclusión del Diagnóstico</h1>
+            </div>
+            <div class="conclusion-box">
+                <p>La Sede Juliaca opera bajo un modelo <span class="conclusion-highlight">predominantemente reactivo</span> que genera una brecha crítica con la visión de excelencia tecnológica al 2028.</p>
+                <br>
+                <p>La <span class="conclusion-highlight">dependencia absoluta de Lima</span> y la falta de procesos formalizados bloquean la agilidad necesaria para implementar soluciones de vanguardia.</p>
+                <br>
+                <p>Es <span class="conclusion-highlight">URGENTE</span> migrar hacia el modelo TO-BE para empoderar a la sede y automatizar la gestión mediante <span class="conclusion-highlight">Visión Artificial y Biometría</span>.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-counter" id="counter">1 / 8</div>
+    <div class="progress-bar" id="progress"></div>
+
+    <div class="controls">
+        <button class="nav-btn" onclick="prevSlide()" title="Anterior">❮</button>
+        <button class="nav-btn" onclick="nextSlide()" title="Siguiente">❯</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const progress = document.getElementById('progress');
+        const counter = document.getElementById('counter');
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentSlide);
+            });
+            progress.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+            counter.innerText = `${currentSlide + 1} / ${slides.length}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        updateSlide();
+    </script>
+</body>
+</html>
